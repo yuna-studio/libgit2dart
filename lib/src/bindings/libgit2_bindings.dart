@@ -26540,12 +26540,12 @@ class Libgit2 {
       .asFunction<void Function(ffi.Pointer<git_transaction>)>();
 }
 
-class __fsid_t extends ffi.Struct {
+final class __fsid_t extends ffi.Struct {
   @ffi.Array.multi([2])
   external ffi.Array<ffi.Int> __val;
 }
 
-class tm extends ffi.Struct {
+final class tm extends ffi.Struct {
   @ffi.Int()
   external int tm_sec;
 
@@ -26579,7 +26579,7 @@ class tm extends ffi.Struct {
   external ffi.Pointer<ffi.Char> tm_zone;
 }
 
-class timespec extends ffi.Struct {
+final class timespec extends ffi.Struct {
   @__time_t()
   external int tv_sec;
 
@@ -26590,15 +26590,15 @@ class timespec extends ffi.Struct {
 typedef __time_t = ffi.Long;
 typedef __syscall_slong_t = ffi.Long;
 
-class itimerspec extends ffi.Struct {
+final class itimerspec extends ffi.Struct {
   external timespec it_interval;
 
   external timespec it_value;
 }
 
-class sigevent extends ffi.Opaque {}
+final class sigevent extends ffi.Opaque {}
 
-class __locale_struct extends ffi.Struct {
+final class __locale_struct extends ffi.Struct {
   @ffi.Array.multi([13])
   external ffi.Array<ffi.Pointer<__locale_data>> __locales;
 
@@ -26612,7 +26612,7 @@ class __locale_struct extends ffi.Struct {
   external ffi.Array<ffi.Pointer<ffi.Char>> __names;
 }
 
-class __locale_data extends ffi.Opaque {}
+final class __locale_data extends ffi.Opaque {}
 
 typedef clock_t = __clock_t;
 typedef __clock_t = ffi.Long;
@@ -26626,7 +26626,7 @@ typedef __pid_t = ffi.Int;
 typedef timer_t = __timer_t;
 typedef __timer_t = ffi.Pointer<ffi.Void>;
 
-class div_t extends ffi.Struct {
+final class div_t extends ffi.Struct {
   @ffi.Int()
   external int quot;
 
@@ -26634,7 +26634,7 @@ class div_t extends ffi.Struct {
   external int rem;
 }
 
-class ldiv_t extends ffi.Struct {
+final class ldiv_t extends ffi.Struct {
   @ffi.Long()
   external int quot;
 
@@ -26642,7 +26642,7 @@ class ldiv_t extends ffi.Struct {
   external int rem;
 }
 
-class lldiv_t extends ffi.Struct {
+final class lldiv_t extends ffi.Struct {
   @ffi.LongLong()
   external int quot;
 
@@ -26650,12 +26650,12 @@ class lldiv_t extends ffi.Struct {
   external int rem;
 }
 
-class __sigset_t extends ffi.Struct {
+final class __sigset_t extends ffi.Struct {
   @ffi.Array.multi([16])
   external ffi.Array<ffi.UnsignedLong> __val;
 }
 
-class timeval extends ffi.Struct {
+final class timeval extends ffi.Struct {
   @__time_t()
   external int tv_sec;
 
@@ -26665,21 +26665,21 @@ class timeval extends ffi.Struct {
 
 typedef __suseconds_t = ffi.Long;
 
-class fd_set extends ffi.Struct {
+final class fd_set extends ffi.Struct {
   @ffi.Array.multi([16])
   external ffi.Array<__fd_mask> __fds_bits;
 }
 
 typedef __fd_mask = ffi.Long;
 
-class __atomic_wide_counter extends ffi.Union {
+final class __atomic_wide_counter extends ffi.Union {
   @ffi.UnsignedLongLong()
   external int __value64;
 
   external UnnamedStruct1 __value32;
 }
 
-class UnnamedStruct1 extends ffi.Struct {
+final class UnnamedStruct1 extends ffi.Struct {
   @ffi.UnsignedInt()
   external int __low;
 
@@ -26687,17 +26687,17 @@ class UnnamedStruct1 extends ffi.Struct {
   external int __high;
 }
 
-class __pthread_internal_list extends ffi.Struct {
+final class __pthread_internal_list extends ffi.Struct {
   external ffi.Pointer<__pthread_internal_list> __prev;
 
   external ffi.Pointer<__pthread_internal_list> __next;
 }
 
-class __pthread_internal_slist extends ffi.Struct {
+final class __pthread_internal_slist extends ffi.Struct {
   external ffi.Pointer<__pthread_internal_slist> __next;
 }
 
-class __pthread_mutex_s extends ffi.Struct {
+final class __pthread_mutex_s extends ffi.Struct {
   @ffi.Int()
   external int __lock;
 
@@ -26724,7 +26724,7 @@ class __pthread_mutex_s extends ffi.Struct {
 
 typedef __pthread_list_t = __pthread_internal_list;
 
-class __pthread_rwlock_arch_t extends ffi.Struct {
+final class __pthread_rwlock_arch_t extends ffi.Struct {
   @ffi.UnsignedInt()
   external int __readers;
 
@@ -26762,7 +26762,7 @@ class __pthread_rwlock_arch_t extends ffi.Struct {
   external int __flags;
 }
 
-class __pthread_cond_s extends ffi.Struct {
+final class __pthread_cond_s extends ffi.Struct {
   external __atomic_wide_counter __wseq;
 
   external __atomic_wide_counter __g1_start;
@@ -26783,12 +26783,12 @@ class __pthread_cond_s extends ffi.Struct {
   external ffi.Array<ffi.UnsignedInt> __g_signals;
 }
 
-class __once_flag extends ffi.Struct {
+final class __once_flag extends ffi.Struct {
   @ffi.Int()
   external int __data;
 }
 
-class pthread_mutexattr_t extends ffi.Union {
+final class pthread_mutexattr_t extends ffi.Union {
   @ffi.Array.multi([4])
   external ffi.Array<ffi.Char> __size;
 
@@ -26796,7 +26796,7 @@ class pthread_mutexattr_t extends ffi.Union {
   external int __align;
 }
 
-class pthread_condattr_t extends ffi.Union {
+final class pthread_condattr_t extends ffi.Union {
   @ffi.Array.multi([4])
   external ffi.Array<ffi.Char> __size;
 
@@ -26804,7 +26804,7 @@ class pthread_condattr_t extends ffi.Union {
   external int __align;
 }
 
-class pthread_attr_t extends ffi.Union {
+final class pthread_attr_t extends ffi.Union {
   @ffi.Array.multi([56])
   external ffi.Array<ffi.Char> __size;
 
@@ -26812,7 +26812,7 @@ class pthread_attr_t extends ffi.Union {
   external int __align;
 }
 
-class pthread_mutex_t extends ffi.Union {
+final class pthread_mutex_t extends ffi.Union {
   external __pthread_mutex_s __data;
 
   @ffi.Array.multi([40])
@@ -26822,7 +26822,7 @@ class pthread_mutex_t extends ffi.Union {
   external int __align;
 }
 
-class pthread_cond_t extends ffi.Union {
+final class pthread_cond_t extends ffi.Union {
   external __pthread_cond_s __data;
 
   @ffi.Array.multi([48])
@@ -26832,7 +26832,7 @@ class pthread_cond_t extends ffi.Union {
   external int __align;
 }
 
-class pthread_rwlock_t extends ffi.Union {
+final class pthread_rwlock_t extends ffi.Union {
   external __pthread_rwlock_arch_t __data;
 
   @ffi.Array.multi([56])
@@ -26842,7 +26842,7 @@ class pthread_rwlock_t extends ffi.Union {
   external int __align;
 }
 
-class pthread_rwlockattr_t extends ffi.Union {
+final class pthread_rwlockattr_t extends ffi.Union {
   @ffi.Array.multi([8])
   external ffi.Array<ffi.Char> __size;
 
@@ -26850,7 +26850,7 @@ class pthread_rwlockattr_t extends ffi.Union {
   external int __align;
 }
 
-class pthread_barrier_t extends ffi.Union {
+final class pthread_barrier_t extends ffi.Union {
   @ffi.Array.multi([32])
   external ffi.Array<ffi.Char> __size;
 
@@ -26858,7 +26858,7 @@ class pthread_barrier_t extends ffi.Union {
   external int __align;
 }
 
-class pthread_barrierattr_t extends ffi.Union {
+final class pthread_barrierattr_t extends ffi.Union {
   @ffi.Array.multi([4])
   external ffi.Array<ffi.Char> __size;
 
@@ -26866,7 +26866,7 @@ class pthread_barrierattr_t extends ffi.Union {
   external int __align;
 }
 
-class random_data extends ffi.Struct {
+final class random_data extends ffi.Struct {
   external ffi.Pointer<ffi.Int32> fptr;
 
   external ffi.Pointer<ffi.Int32> rptr;
@@ -26885,7 +26885,7 @@ class random_data extends ffi.Struct {
   external ffi.Pointer<ffi.Int32> end_ptr;
 }
 
-class drand48_data extends ffi.Struct {
+final class drand48_data extends ffi.Struct {
   @ffi.Array.multi([3])
   external ffi.Array<ffi.UnsignedShort> __x;
 
@@ -26906,7 +26906,7 @@ typedef __compar_fn_t = ffi.Pointer<
     ffi.NativeFunction<
         ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Void>)>>;
 
-class imaxdiv_t extends ffi.Struct {
+final class imaxdiv_t extends ffi.Struct {
   @ffi.Long()
   external int quot;
 
@@ -26996,7 +26996,7 @@ abstract class git_libgit2_opt_t {
 ///
 /// A `git_buf` contains a pointer to a NUL-terminated C string, and
 /// the length of the string (not including the NUL terminator).
-class git_buf extends ffi.Struct {
+final class git_buf extends ffi.Struct {
   /// The buffer contents.  `ptr` points to the start of the buffer
   /// being returned.  The buffer's length (in bytes) is specified
   /// by the `size` member of the structure, and contains a NUL
@@ -27014,12 +27014,12 @@ class git_buf extends ffi.Struct {
 }
 
 /// Unique identity of any object (commit, tree, blob, tag).
-class git_oid extends ffi.Struct {
+final class git_oid extends ffi.Struct {
   @ffi.Array.multi([20])
   external ffi.Array<ffi.UnsignedChar> id;
 }
 
-class git_oid_shorten extends ffi.Opaque {}
+final class git_oid_shorten extends ffi.Opaque {}
 
 /// Basic type (loose or packed) of any Git object.
 abstract class git_object_t {
@@ -27048,11 +27048,11 @@ abstract class git_object_t {
   static const int GIT_OBJECT_REF_DELTA = 7;
 }
 
-class git_odb extends ffi.Opaque {}
+final class git_odb extends ffi.Opaque {}
 
-class git_odb_backend extends ffi.Opaque {}
+final class git_odb_backend extends ffi.Opaque {}
 
-class git_odb_object extends ffi.Opaque {}
+final class git_odb_object extends ffi.Opaque {}
 
 /// A stream to read/write from a backend.
 ///
@@ -27060,7 +27060,7 @@ class git_odb_object extends ffi.Opaque {}
 /// backend. When writing, the frontend functions take care of
 /// calculating the object's id and all `finalize_write` needs to do is
 /// store the object with the id it is passed.
-class git_odb_stream extends ffi.Struct {
+final class git_odb_stream extends ffi.Struct {
   external ffi.Pointer<git_odb_backend> backend;
 
   @ffi.UnsignedInt()
@@ -27098,7 +27098,7 @@ class git_odb_stream extends ffi.Struct {
 typedef git_object_size_t = ffi.Uint64;
 
 /// A stream to write a pack file to the ODB
-class git_odb_writepack extends ffi.Struct {
+final class git_odb_writepack extends ffi.Struct {
   external ffi.Pointer<git_odb_backend> backend;
 
   external ffi.Pointer<
@@ -27122,7 +27122,7 @@ class git_odb_writepack extends ffi.Struct {
 /// This structure is used to provide callers information about the
 /// progress of indexing a packfile, either directly or part of a
 /// fetch or clone that downloads a packfile.
-class git_indexer_progress extends ffi.Struct {
+final class git_indexer_progress extends ffi.Struct {
   /// number of objects in the packfile being indexed
   @ffi.UnsignedInt()
   external int total_objects;
@@ -27153,56 +27153,56 @@ class git_indexer_progress extends ffi.Struct {
   external int received_bytes;
 }
 
-class git_midx_writer extends ffi.Opaque {}
+final class git_midx_writer extends ffi.Opaque {}
 
-class git_refdb extends ffi.Opaque {}
+final class git_refdb extends ffi.Opaque {}
 
-class git_refdb_backend extends ffi.Opaque {}
+final class git_refdb_backend extends ffi.Opaque {}
 
-class git_commit_graph extends ffi.Opaque {}
+final class git_commit_graph extends ffi.Opaque {}
 
-class git_commit_graph_writer extends ffi.Opaque {}
+final class git_commit_graph_writer extends ffi.Opaque {}
 
-class git_repository extends ffi.Opaque {}
+final class git_repository extends ffi.Opaque {}
 
-class git_worktree extends ffi.Opaque {}
+final class git_worktree extends ffi.Opaque {}
 
-class git_object extends ffi.Opaque {}
+final class git_object extends ffi.Opaque {}
 
-class git_revwalk extends ffi.Opaque {}
+final class git_revwalk extends ffi.Opaque {}
 
-class git_tag extends ffi.Opaque {}
+final class git_tag extends ffi.Opaque {}
 
-class git_blob extends ffi.Opaque {}
+final class git_blob extends ffi.Opaque {}
 
-class git_commit extends ffi.Opaque {}
+final class git_commit extends ffi.Opaque {}
 
-class git_tree_entry extends ffi.Opaque {}
+final class git_tree_entry extends ffi.Opaque {}
 
-class git_tree extends ffi.Opaque {}
+final class git_tree extends ffi.Opaque {}
 
-class git_treebuilder extends ffi.Opaque {}
+final class git_treebuilder extends ffi.Opaque {}
 
-class git_index extends ffi.Opaque {}
+final class git_index extends ffi.Opaque {}
 
-class git_index_iterator extends ffi.Opaque {}
+final class git_index_iterator extends ffi.Opaque {}
 
-class git_index_conflict_iterator extends ffi.Opaque {}
+final class git_index_conflict_iterator extends ffi.Opaque {}
 
-class git_config extends ffi.Opaque {}
+final class git_config extends ffi.Opaque {}
 
-class git_config_backend extends ffi.Opaque {}
+final class git_config_backend extends ffi.Opaque {}
 
-class git_reflog_entry extends ffi.Opaque {}
+final class git_reflog_entry extends ffi.Opaque {}
 
-class git_reflog extends ffi.Opaque {}
+final class git_reflog extends ffi.Opaque {}
 
-class git_note extends ffi.Opaque {}
+final class git_note extends ffi.Opaque {}
 
-class git_packbuilder extends ffi.Opaque {}
+final class git_packbuilder extends ffi.Opaque {}
 
 /// Time in a signature
-class git_time extends ffi.Struct {
+final class git_time extends ffi.Struct {
   /// < time in seconds from epoch
   @git_time_t()
   external int time;
@@ -27219,7 +27219,7 @@ class git_time extends ffi.Struct {
 typedef git_time_t = ffi.Int64;
 
 /// An action signature (e.g. for committers, taggers, etc)
-class git_signature extends ffi.Struct {
+final class git_signature extends ffi.Struct {
   /// < full name of the author
   external ffi.Pointer<ffi.Char> name;
 
@@ -27230,17 +27230,17 @@ class git_signature extends ffi.Struct {
   external git_time when;
 }
 
-class git_reference extends ffi.Opaque {}
+final class git_reference extends ffi.Opaque {}
 
-class git_reference_iterator extends ffi.Opaque {}
+final class git_reference_iterator extends ffi.Opaque {}
 
-class git_transaction extends ffi.Opaque {}
+final class git_transaction extends ffi.Opaque {}
 
-class git_annotated_commit extends ffi.Opaque {}
+final class git_annotated_commit extends ffi.Opaque {}
 
-class git_status_list extends ffi.Opaque {}
+final class git_status_list extends ffi.Opaque {}
 
-class git_rebase extends ffi.Opaque {}
+final class git_rebase extends ffi.Opaque {}
 
 /// Basic type of any Git reference.
 abstract class git_reference_t {
@@ -27272,17 +27272,17 @@ abstract class git_filemode_t {
   static const int GIT_FILEMODE_COMMIT = 57344;
 }
 
-class git_refspec extends ffi.Opaque {}
+final class git_refspec extends ffi.Opaque {}
 
-class git_remote extends ffi.Opaque {}
+final class git_remote extends ffi.Opaque {}
 
-class git_transport extends ffi.Opaque {}
+final class git_transport extends ffi.Opaque {}
 
-class git_push extends ffi.Opaque {}
+final class git_push extends ffi.Opaque {}
 
 /// Description of a reference advertised by a remote server, given out
 /// on `ls` calls.
-class git_remote_head extends ffi.Struct {
+final class git_remote_head extends ffi.Struct {
   /// available locally
   @ffi.Int()
   external int local;
@@ -27302,7 +27302,7 @@ class git_remote_head extends ffi.Struct {
 ///
 /// Set the callbacks to be called by the remote when informing the user
 /// about the progress of the network operations.
-class git_remote_callbacks extends ffi.Struct {
+final class git_remote_callbacks extends ffi.Struct {
   /// < The version
   @ffi.UnsignedInt()
   external int version;
@@ -27426,7 +27426,7 @@ typedef git_credential_acquire_cb = ffi.Pointer<
             ffi.Pointer<ffi.Void>)>>;
 
 /// The base structure for all credential types
-class git_credential extends ffi.Struct {
+final class git_credential extends ffi.Struct {
   /// < A type of credential
   @ffi.Int32()
   external int credtype;
@@ -27495,7 +27495,7 @@ typedef git_transport_certificate_check_cb = ffi.Pointer<
             ffi.Pointer<ffi.Void>)>>;
 
 /// Parent type for `git_cert_hostkey` and `git_cert_x509`.
-class git_cert extends ffi.Struct {
+final class git_cert extends ffi.Struct {
   /// Type of certificate. A `GIT_CERT_` value.
   @ffi.Int32()
   external int cert_type;
@@ -27571,7 +27571,7 @@ typedef git_push_negotiation = ffi.Pointer<
             ffi.Pointer<ffi.Void>)>>;
 
 /// Represents an update which will be performed on the remote during push
-class git_push_update extends ffi.Struct {
+final class git_push_update extends ffi.Struct {
   /// The source name of the reference
   external ffi.Pointer<ffi.Char> src_refname;
 
@@ -27620,7 +27620,7 @@ typedef git_url_resolve_cb = ffi.Pointer<
         ffi.Int Function(ffi.Pointer<git_buf>, ffi.Pointer<ffi.Char>, ffi.Int,
             ffi.Pointer<ffi.Void>)>>;
 
-class git_submodule extends ffi.Opaque {}
+final class git_submodule extends ffi.Opaque {}
 
 /// Submodule update values
 ///
@@ -27711,7 +27711,7 @@ abstract class git_submodule_recurse_t {
 }
 
 /// A type to write in a streaming fashion, for example, for filters.
-class git_writestream extends ffi.Struct {
+final class git_writestream extends ffi.Struct {
   external ffi.Pointer<
       ffi.NativeFunction<
           ffi.Int Function(ffi.Pointer<git_writestream>, ffi.Pointer<ffi.Char>,
@@ -27724,7 +27724,7 @@ class git_writestream extends ffi.Struct {
       ffi.NativeFunction<ffi.Void Function(ffi.Pointer<git_writestream>)>> free;
 }
 
-class git_mailmap extends ffi.Opaque {}
+final class git_mailmap extends ffi.Opaque {}
 
 /// Option flags for `git_repository_open_ext`.
 abstract class git_repository_open_flag_t {
@@ -27827,7 +27827,7 @@ abstract class git_repository_init_mode_t {
 ///
 /// This contains extra options for `git_repository_init_ext` that enable
 /// additional initialization features.
-class git_repository_init_options extends ffi.Struct {
+final class git_repository_init_options extends ffi.Struct {
   @ffi.UnsignedInt()
   external int version;
 
@@ -27966,7 +27966,7 @@ abstract class git_tree_update_t {
 }
 
 /// An action to perform during the update of a tree
-class git_tree_update extends ffi.Struct {
+final class git_tree_update extends ffi.Struct {
   /// Update action. If it's an removal, only the path is looked at
   @ffi.Int32()
   external int action;
@@ -27983,7 +27983,7 @@ class git_tree_update extends ffi.Struct {
 }
 
 /// Array of strings
-class git_strarray extends ffi.Struct {
+final class git_strarray extends ffi.Struct {
   external ffi.Pointer<ffi.Pointer<ffi.Char>> strings;
 
   @ffi.Size()
@@ -28169,7 +28169,7 @@ abstract class git_diff_option_t {
   static const int GIT_DIFF_SHOW_BINARY = 1073741824;
 }
 
-class git_diff extends ffi.Opaque {}
+final class git_diff extends ffi.Opaque {}
 
 /// Flags for the delta object and the file objects on each side.
 ///
@@ -28242,7 +28242,7 @@ abstract class git_delta_t {
 /// Although this is called a "file", it could represent a file, a symbolic
 /// link, a submodule commit id, or even a tree (although that only if you
 /// are tracking type changes or ignored/untracked directories).
-class git_diff_file extends ffi.Struct {
+final class git_diff_file extends ffi.Struct {
   /// The `git_oid` of the item.  If the entry represents an
   /// absent side of a diff (e.g. the `old_file` of a `GIT_DELTA_ADDED` delta),
   /// then the oid will be zeroes.
@@ -28311,7 +28311,7 @@ class git_diff_file extends ffi.Struct {
 /// records may have a non-zero similarity score if the self-similarity is
 /// below the split threshold.  To display this value like core Git, invert
 /// the score (a la `printf("M%03d", 100 - delta->similarity)`).
-class git_diff_delta extends ffi.Struct {
+final class git_diff_delta extends ffi.Struct {
   @ffi.Int32()
   external int status;
 
@@ -28337,7 +28337,7 @@ class git_diff_delta extends ffi.Struct {
 /// Setting all values of the structure to zero will yield the default
 /// values.  Similarly, passing NULL for the options structure will
 /// give the defaults.  The default values are marked below.
-class git_diff_options extends ffi.Struct {
+final class git_diff_options extends ffi.Struct {
   /// < version for the struct
   @ffi.UnsignedInt()
   external int version;
@@ -28446,7 +28446,7 @@ abstract class git_diff_binary_t {
 }
 
 /// The contents of one of the files in a binary diff.
-class git_diff_binary_file extends ffi.Struct {
+final class git_diff_binary_file extends ffi.Struct {
   /// The type of binary data for this file.
   @ffi.Int32()
   external int type;
@@ -28470,7 +28470,7 @@ class git_diff_binary_file extends ffi.Struct {
 /// binary, but no diff content will be output for those files. There is
 /// a base heuristic for binary detection and you can further tune the
 /// behavior with git attributes or diff flags and option settings.
-class git_diff_binary extends ffi.Struct {
+final class git_diff_binary extends ffi.Struct {
   /// Whether there is data in this binary structure or not.
   ///
   /// If this is `1`, then this was produced and included binary content.
@@ -28494,7 +28494,7 @@ class git_diff_binary extends ffi.Struct {
 /// properties of how hunks are generated. Each hunk also comes with a
 /// header that described where it starts and ends in both the old and new
 /// versions in the delta.
-class git_diff_hunk extends ffi.Struct {
+final class git_diff_hunk extends ffi.Struct {
   /// < Starting line number in old_file
   @ffi.Int()
   external int old_start;
@@ -28559,7 +28559,7 @@ abstract class git_diff_line_t {
 /// file being diffed, so we cannot tell you much about the line content.
 /// Line data will not be NUL-byte terminated, however, because it will be
 /// just a span of bytes inside the larger file.
-class git_diff_line extends ffi.Struct {
+final class git_diff_line extends ffi.Struct {
   /// < A git_diff_line_t value
   @ffi.Char()
   external int origin;
@@ -28661,7 +28661,7 @@ abstract class git_diff_find_t {
 }
 
 /// Pluggable similarity metric
-class git_diff_similarity_metric extends ffi.Struct {
+final class git_diff_similarity_metric extends ffi.Struct {
   external ffi.Pointer<
       ffi.NativeFunction<
           ffi.Int Function(
@@ -28695,7 +28695,7 @@ class git_diff_similarity_metric extends ffi.Struct {
 /// Control behavior of rename and copy detection
 ///
 /// These options mostly mimic parameters that can be passed to git-diff.
-class git_diff_find_options extends ffi.Struct {
+final class git_diff_find_options extends ffi.Struct {
   @ffi.UnsignedInt()
   external int version;
 
@@ -28802,7 +28802,7 @@ abstract class git_diff_format_t {
   static const int GIT_DIFF_FORMAT_PATCH_ID = 6;
 }
 
-class git_diff_stats extends ffi.Opaque {}
+final class git_diff_stats extends ffi.Opaque {}
 
 /// Formatting options for diff stats
 abstract class git_diff_stats_format_t {
@@ -28826,7 +28826,7 @@ abstract class git_diff_stats_format_t {
 ///
 /// Initialize with `GIT_PATCHID_OPTIONS_INIT`. Alternatively, you can
 /// use `git_diff_patchid_options_init`.
-class git_diff_patchid_options extends ffi.Struct {
+final class git_diff_patchid_options extends ffi.Struct {
   @ffi.UnsignedInt()
   external int version;
 }
@@ -28844,7 +28844,7 @@ abstract class git_apply_flags_t {
 /// use `git_apply_options_init`.
 ///
 /// @see git_apply_to_tree, git_apply
-class git_apply_options extends ffi.Struct {
+final class git_apply_options extends ffi.Struct {
   /// < The version
   @ffi.UnsignedInt()
   external int version;
@@ -28926,7 +28926,7 @@ abstract class git_attr_value_t {
 }
 
 /// An options structure for querying attributes.
-class git_attr_options extends ffi.Struct {
+final class git_attr_options extends ffi.Struct {
   @ffi.UnsignedInt()
   external int version;
 
@@ -28982,7 +28982,7 @@ abstract class git_blob_filter_flag_t {
 ///
 /// Initialize with `GIT_BLOB_FILTER_OPTIONS_INIT`. Alternatively, you can
 /// use `git_blob_filter_options_init`.
-class git_blob_filter_options extends ffi.Struct {
+final class git_blob_filter_options extends ffi.Struct {
   @ffi.Int()
   external int version;
 
@@ -29043,7 +29043,7 @@ abstract class git_blame_flag_t {
 ///
 /// Initialize with `GIT_BLAME_OPTIONS_INIT`. Alternatively, you can
 /// use `git_blame_options_init`.
-class git_blame_options extends ffi.Struct {
+final class git_blame_options extends ffi.Struct {
   @ffi.UnsignedInt()
   external int version;
 
@@ -29080,7 +29080,7 @@ class git_blame_options extends ffi.Struct {
 }
 
 /// Structure that represents a blame hunk.
-class git_blame_hunk extends ffi.Struct {
+final class git_blame_hunk extends ffi.Struct {
   /// The number of lines in this hunk.
   @ffi.Size()
   external int lines_in_hunk;
@@ -29121,9 +29121,9 @@ class git_blame_hunk extends ffi.Struct {
   external int boundary;
 }
 
-class git_blame extends ffi.Opaque {}
+final class git_blame extends ffi.Opaque {}
 
-class git_branch_iterator extends ffi.Opaque {}
+final class git_branch_iterator extends ffi.Opaque {}
 
 /// Type of SSH host fingerprint
 abstract class git_cert_ssh_t {
@@ -29164,7 +29164,7 @@ abstract class git_cert_ssh_raw_type_t {
 }
 
 /// Hostkey information taken from libssh2
-class git_cert_hostkey extends ffi.Struct {
+final class git_cert_hostkey extends ffi.Struct {
   /// < The parent cert
   external git_cert parent;
 
@@ -29197,7 +29197,7 @@ class git_cert_hostkey extends ffi.Struct {
 }
 
 /// X.509 certificate information
-class git_cert_x509 extends ffi.Struct {
+final class git_cert_x509 extends ffi.Struct {
   /// < The parent cert
   external git_cert parent;
 
@@ -29409,7 +29409,7 @@ abstract class git_checkout_notify_t {
 }
 
 /// Checkout performance-reporting structure
-class git_checkout_perfdata extends ffi.Struct {
+final class git_checkout_perfdata extends ffi.Struct {
   @ffi.Size()
   external int mkdir_calls;
 
@@ -29424,7 +29424,7 @@ class git_checkout_perfdata extends ffi.Struct {
 ///
 /// Initialize with `GIT_CHECKOUT_OPTIONS_INIT`. Alternatively, you can
 /// use `git_checkout_options_init`.
-class git_checkout_options extends ffi.Struct {
+final class git_checkout_options extends ffi.Struct {
   /// < The version
   @ffi.UnsignedInt()
   external int version;
@@ -29528,17 +29528,17 @@ typedef git_checkout_perfdata_cb = ffi.Pointer<
             ffi.Pointer<git_checkout_perfdata>, ffi.Pointer<ffi.Void>)>>;
 
 /// Array of object ids
-class git_oidarray extends ffi.Struct {
+final class git_oidarray extends ffi.Struct {
   external ffi.Pointer<git_oid> ids;
 
   @ffi.Size()
   external int count;
 }
 
-class git_indexer extends ffi.Opaque {}
+final class git_indexer extends ffi.Opaque {}
 
 /// Options for indexer configuration
-class git_indexer_options extends ffi.Struct {
+final class git_indexer_options extends ffi.Struct {
   @ffi.UnsignedInt()
   external int version;
 
@@ -29554,7 +29554,7 @@ class git_indexer_options extends ffi.Struct {
 }
 
 /// Time structure used in a git index entry
-class git_index_time extends ffi.Struct {
+final class git_index_time extends ffi.Struct {
   @ffi.Int32()
   external int seconds;
 
@@ -29582,7 +29582,7 @@ class git_index_time extends ffi.Struct {
 /// is enough to detect changes, which is enough for the index to
 /// function as a cache, but it should not be taken as an authoritative
 /// source for that data.
-class git_index_entry extends ffi.Struct {
+final class git_index_entry extends ffi.Struct {
   external git_index_time ctime;
 
   external git_index_time mtime;
@@ -29689,7 +29689,7 @@ typedef git_index_matched_path_cb = ffi.Pointer<
 /// The file inputs to `git_merge_file`.  Callers should populate the
 /// `git_merge_file_input` structure with descriptions of the files in
 /// each side of the conflict for use in producing the merge file.
-class git_merge_file_input extends ffi.Struct {
+final class git_merge_file_input extends ffi.Struct {
   @ffi.UnsignedInt()
   external int version;
 
@@ -29802,7 +29802,7 @@ abstract class git_merge_file_flag_t {
 }
 
 /// Options for merging a file
-class git_merge_file_options extends ffi.Struct {
+final class git_merge_file_options extends ffi.Struct {
   @ffi.UnsignedInt()
   external int version;
 
@@ -29833,7 +29833,7 @@ class git_merge_file_options extends ffi.Struct {
 }
 
 /// Information about file-level merging
-class git_merge_file_result extends ffi.Struct {
+final class git_merge_file_result extends ffi.Struct {
   /// True if the output was automerged, false if the output contains
   /// conflict markers.
   @ffi.UnsignedInt()
@@ -29856,7 +29856,7 @@ class git_merge_file_result extends ffi.Struct {
 }
 
 /// Merging options
-class git_merge_options extends ffi.Struct {
+final class git_merge_options extends ffi.Struct {
   @ffi.UnsignedInt()
   external int version;
 
@@ -29944,7 +29944,7 @@ abstract class git_merge_preference_t {
 }
 
 /// Cherry-pick options
-class git_cherrypick_options extends ffi.Struct {
+final class git_cherrypick_options extends ffi.Struct {
   @ffi.UnsignedInt()
   external int version;
 
@@ -29970,7 +29970,7 @@ abstract class git_direction {
 }
 
 /// A plaintext username and password
-class git_credential_userpass_plaintext extends ffi.Struct {
+final class git_credential_userpass_plaintext extends ffi.Struct {
   /// < The parent credential
   external git_credential parent;
 
@@ -29982,7 +29982,7 @@ class git_credential_userpass_plaintext extends ffi.Struct {
 }
 
 /// Username-only credential information
-class git_credential_username extends ffi.Struct {
+final class git_credential_username extends ffi.Struct {
   /// < The parent credential
   external git_credential parent;
 
@@ -29991,7 +29991,7 @@ class git_credential_username extends ffi.Struct {
 }
 
 /// A ssh key from disk
-class git_credential_ssh_key extends ffi.Struct {
+final class git_credential_ssh_key extends ffi.Struct {
   /// < The parent credential
   external git_credential parent;
 
@@ -30009,7 +30009,7 @@ class git_credential_ssh_key extends ffi.Struct {
 }
 
 /// Keyboard-interactive based ssh authentication
-class git_credential_ssh_interactive extends ffi.Struct {
+final class git_credential_ssh_interactive extends ffi.Struct {
   /// < The parent credential
   external git_credential parent;
 
@@ -30036,14 +30036,14 @@ typedef git_credential_ssh_interactive_cb = ffi.Pointer<
             ffi.Pointer<ffi.Pointer<ffi.Void>>)>>;
 typedef LIBSSH2_USERAUTH_KBDINT_PROMPT = _LIBSSH2_USERAUTH_KBDINT_PROMPT;
 
-class _LIBSSH2_USERAUTH_KBDINT_PROMPT extends ffi.Opaque {}
+final class _LIBSSH2_USERAUTH_KBDINT_PROMPT extends ffi.Opaque {}
 
 typedef LIBSSH2_USERAUTH_KBDINT_RESPONSE = _LIBSSH2_USERAUTH_KBDINT_RESPONSE;
 
-class _LIBSSH2_USERAUTH_KBDINT_RESPONSE extends ffi.Opaque {}
+final class _LIBSSH2_USERAUTH_KBDINT_RESPONSE extends ffi.Opaque {}
 
 /// A key with a custom signature function
-class git_credential_ssh_custom extends ffi.Struct {
+final class git_credential_ssh_custom extends ffi.Struct {
   /// < The parent credential
   external git_credential parent;
 
@@ -30075,7 +30075,7 @@ typedef git_credential_sign_cb = ffi.Pointer<
             ffi.Pointer<ffi.Pointer<ffi.Void>>)>>;
 typedef LIBSSH2_SESSION = _LIBSSH2_SESSION;
 
-class _LIBSSH2_SESSION extends ffi.Opaque {}
+final class _LIBSSH2_SESSION extends ffi.Opaque {}
 
 /// Stages that are reported by the packbuilder progress callback.
 abstract class git_packbuilder_stage_t {
@@ -30115,7 +30115,7 @@ abstract class git_proxy_t {
 ///
 /// Note that not all types may be supported, depending on the platform
 /// and compilation options.
-class git_proxy_options extends ffi.Struct {
+final class git_proxy_options extends ffi.Struct {
   @ffi.UnsignedInt()
   external int version;
 
@@ -30173,7 +30173,7 @@ abstract class git_remote_create_flags {
 ///
 /// Initialize with `GIT_REMOTE_CREATE_OPTIONS_INIT`. Alternatively, you can
 /// use `git_remote_create_options_init`.
-class git_remote_create_options extends ffi.Struct {
+final class git_remote_create_options extends ffi.Struct {
   @ffi.UnsignedInt()
   external int version;
 
@@ -30229,7 +30229,7 @@ abstract class git_remote_autotag_option_t {
 /// correctly set the `version` field.  E.g.
 ///
 /// git_fetch_options opts = GIT_FETCH_OPTIONS_INIT;
-class git_fetch_options extends ffi.Struct {
+final class git_fetch_options extends ffi.Struct {
   @ffi.Int()
   external int version;
 
@@ -30267,7 +30267,7 @@ class git_fetch_options extends ffi.Struct {
 }
 
 /// Controls the behavior of a git_push object.
-class git_push_options extends ffi.Struct {
+final class git_push_options extends ffi.Struct {
   @ffi.UnsignedInt()
   external int version;
 
@@ -30300,7 +30300,7 @@ class git_push_options extends ffi.Struct {
 ///
 /// Initialize with `GIT_REMOTE_CREATE_OPTIONS_INIT`. Alternatively, you can
 /// use `git_remote_create_options_init`.
-class git_remote_connect_options extends ffi.Struct {
+final class git_remote_connect_options extends ffi.Struct {
   @ffi.UnsignedInt()
   external int version;
 
@@ -30345,7 +30345,7 @@ abstract class git_clone_local_t {
 ///
 /// Initialize with `GIT_CLONE_OPTIONS_INIT`. Alternatively, you can
 /// use `git_clone_options_init`.
-class git_clone_options extends ffi.Struct {
+final class git_clone_options extends ffi.Struct {
   @ffi.UnsignedInt()
   external int version;
 
@@ -30464,7 +30464,7 @@ abstract class git_config_level_t {
 }
 
 /// An entry in a configuration file
-class git_config_entry extends ffi.Struct {
+final class git_config_entry extends ffi.Struct {
   /// < Name of the entry (normalised)
   external ffi.Pointer<ffi.Char> name;
 
@@ -30487,7 +30487,7 @@ class git_config_entry extends ffi.Struct {
   external ffi.Pointer<ffi.Void> payload;
 }
 
-class git_config_iterator extends ffi.Opaque {}
+final class git_config_iterator extends ffi.Opaque {}
 
 /// Config var type
 abstract class git_configmap_t {
@@ -30498,7 +30498,7 @@ abstract class git_configmap_t {
 }
 
 /// Mapping from config variables to values.
-class git_configmap extends ffi.Struct {
+final class git_configmap extends ffi.Struct {
   @ffi.Int32()
   external int type;
 
@@ -30533,7 +30533,7 @@ abstract class git_describe_strategy_t {
 ///
 /// Initialize with `GIT_DESCRIBE_OPTIONS_INIT`. Alternatively, you can
 /// use `git_describe_options_init`.
-class git_describe_options extends ffi.Struct {
+final class git_describe_options extends ffi.Struct {
   @ffi.UnsignedInt()
   external int version;
 
@@ -30564,7 +30564,7 @@ class git_describe_options extends ffi.Struct {
 ///
 /// Initialize with `GIT_DESCRIBE_FORMAT_OPTIONS_INIT`. Alternatively, you can
 /// use `git_describe_format_options_init`.
-class git_describe_format_options extends ffi.Struct {
+final class git_describe_format_options extends ffi.Struct {
   @ffi.UnsignedInt()
   external int version;
 
@@ -30583,7 +30583,7 @@ class git_describe_format_options extends ffi.Struct {
   external ffi.Pointer<ffi.Char> dirty_suffix;
 }
 
-class git_describe_result extends ffi.Opaque {}
+final class git_describe_result extends ffi.Opaque {}
 
 /// Generic return codes
 abstract class git_error_code {
@@ -30687,7 +30687,7 @@ abstract class git_error_code {
 ///
 /// This is kept on a per-thread basis if GIT_THREADS was defined when the
 /// library was build, otherwise one is kept globally for the library
-class git_error extends ffi.Struct {
+final class git_error extends ffi.Struct {
   external ffi.Pointer<ffi.Char> message;
 
   @ffi.Int()
@@ -30765,7 +30765,7 @@ abstract class git_filter_flag_t {
 }
 
 /// Filtering options
-class git_filter_options extends ffi.Struct {
+final class git_filter_options extends ffi.Struct {
   @ffi.UnsignedInt()
   external int version;
 
@@ -30780,14 +30780,14 @@ class git_filter_options extends ffi.Struct {
   external git_oid attr_commit_id;
 }
 
-class git_filter extends ffi.Opaque {}
+final class git_filter extends ffi.Opaque {}
 
-class git_filter_list extends ffi.Opaque {}
+final class git_filter_list extends ffi.Opaque {}
 
 /// Rebase options
 ///
 /// Use to tell the rebase machinery how to operate.
-class git_rebase_options extends ffi.Struct {
+final class git_rebase_options extends ffi.Struct {
   @ffi.UnsignedInt()
   external int version;
 
@@ -30926,7 +30926,7 @@ abstract class git_rebase_operation_t {
 ///
 /// Describes a single instruction/operation to be performed during the
 /// rebase.
-class git_rebase_operation extends ffi.Struct {
+final class git_rebase_operation extends ffi.Struct {
   /// The type of rebase operation.
   @ffi.Int32()
   external int type;
@@ -30970,7 +30970,7 @@ typedef git_trace_cb = ffi.Pointer<
     ffi.NativeFunction<ffi.Void Function(ffi.Int32, ffi.Pointer<ffi.Char>)>>;
 
 /// Options for revert
-class git_revert_options extends ffi.Struct {
+final class git_revert_options extends ffi.Struct {
   @ffi.UnsignedInt()
   external int version;
 
@@ -30999,7 +30999,7 @@ abstract class git_revspec_t {
 }
 
 /// Git Revision Spec: output of a `git_revparse` operation
-class git_revspec extends ffi.Struct {
+final class git_revspec extends ffi.Struct {
   /// The left element of the revspec; must be freed by the user
   external ffi.Pointer<git_object> from;
 
@@ -31068,7 +31068,7 @@ abstract class git_stash_apply_progress_t {
 ///
 /// Initialize with `GIT_STASH_APPLY_OPTIONS_INIT`. Alternatively, you can
 /// use `git_stash_apply_options_init`.
-class git_stash_apply_options extends ffi.Struct {
+final class git_stash_apply_options extends ffi.Struct {
   @ffi.UnsignedInt()
   external int version;
 
@@ -31236,7 +31236,7 @@ abstract class git_status_opt_t {
 ///
 /// Initialize with `GIT_STATUS_OPTIONS_INIT`. Alternatively, you can
 /// use `git_status_options_init`.
-class git_status_options extends ffi.Struct {
+final class git_status_options extends ffi.Struct {
   /// The struct version; pass `GIT_STATUS_OPTIONS_VERSION`.
   @ffi.UnsignedInt()
   external int version;
@@ -31282,7 +31282,7 @@ class git_status_options extends ffi.Struct {
 /// The `index_to_workdir` value provides detailed information about the
 /// differences between the file in the index and the file in the
 /// working directory.
-class git_status_entry extends ffi.Struct {
+final class git_status_entry extends ffi.Struct {
   @ffi.Int32()
   external int status;
 
@@ -31364,7 +31364,7 @@ abstract class git_submodule_status_t {
 ///
 /// Initialize with `GIT_SUBMODULE_UPDATE_OPTIONS_INIT`. Alternatively, you can
 /// use `git_submodule_update_options_init`.
-class git_submodule_update_options extends ffi.Struct {
+final class git_submodule_update_options extends ffi.Struct {
   @ffi.UnsignedInt()
   external int version;
 
@@ -31402,7 +31402,7 @@ typedef git_submodule_cb = ffi.Pointer<
 ///
 /// Initialize with `GIT_WORKTREE_ADD_OPTIONS_INIT`. Alternatively, you can
 /// use `git_worktree_add_options_init`.
-class git_worktree_add_options extends ffi.Struct {
+final class git_worktree_add_options extends ffi.Struct {
   @ffi.UnsignedInt()
   external int version;
 
@@ -31434,7 +31434,7 @@ abstract class git_worktree_prune_t {
 ///
 /// Initialize with `GIT_WORKTREE_PRUNE_OPTIONS_INIT`. Alternatively, you can
 /// use `git_worktree_prune_options_init`.
-class git_worktree_prune_options extends ffi.Struct {
+final class git_worktree_prune_options extends ffi.Struct {
   @ffi.UnsignedInt()
   external int version;
 
@@ -31444,7 +31444,7 @@ class git_worktree_prune_options extends ffi.Struct {
 }
 
 /// Payload for git_credential_userpass_plaintext.
-class git_credential_userpass_payload extends ffi.Struct {
+final class git_credential_userpass_payload extends ffi.Struct {
   external ffi.Pointer<ffi.Char> username;
 
   external ffi.Pointer<ffi.Char> password;
@@ -31460,7 +31460,7 @@ abstract class git_diff_format_email_flags_t {
 }
 
 /// Options for controlling the formatting of the generated e-mail.
-class git_diff_format_email_options extends ffi.Struct {
+final class git_diff_format_email_options extends ffi.Struct {
   @ffi.UnsignedInt()
   external int version;
 
@@ -31506,7 +31506,7 @@ abstract class git_email_create_flags_t {
 }
 
 /// Options for controlling the formatting of the generated e-mail.
-class git_email_create_options extends ffi.Struct {
+final class git_email_create_options extends ffi.Struct {
   @ffi.UnsignedInt()
   external int version;
 
@@ -31537,7 +31537,7 @@ class git_email_create_options extends ffi.Struct {
 }
 
 /// Represents a single git message trailer.
-class git_message_trailer extends ffi.Struct {
+final class git_message_trailer extends ffi.Struct {
   external ffi.Pointer<ffi.Char> key;
 
   external ffi.Pointer<ffi.Char> value;
@@ -31547,7 +31547,7 @@ class git_message_trailer extends ffi.Struct {
 ///
 /// Struct members under the private comment are private, subject to change
 /// and should not be used by callers.
-class git_message_trailer_array extends ffi.Struct {
+final class git_message_trailer_array extends ffi.Struct {
   external ffi.Pointer<git_message_trailer> trailers;
 
   @ffi.Size()
@@ -31557,7 +31557,7 @@ class git_message_trailer_array extends ffi.Struct {
   external ffi.Pointer<ffi.Char> _trailer_block;
 }
 
-class git_iterator extends ffi.Opaque {}
+final class git_iterator extends ffi.Opaque {}
 
 /// note iterator
 typedef git_note_iterator = git_iterator;
@@ -31584,7 +31584,7 @@ abstract class git_odb_lookup_flags_t {
 
 /// The information about object IDs to query in `git_odb_expand_ids`,
 /// which will be populated upon return.
-class git_odb_expand_id extends ffi.Struct {
+final class git_odb_expand_id extends ffi.Struct {
   /// The object ID to expand
   external git_oid id;
 
@@ -31611,11 +31611,11 @@ abstract class git_odb_stream_t {
   static const int GIT_STREAM_RW = 6;
 }
 
-class git_patch extends ffi.Opaque {}
+final class git_patch extends ffi.Opaque {}
 
-class git_pathspec extends ffi.Opaque {}
+final class git_pathspec extends ffi.Opaque {}
 
-class git_pathspec_match_list extends ffi.Opaque {}
+final class git_pathspec_match_list extends ffi.Opaque {}
 
 /// Options controlling how pathspec match should be executed
 abstract class git_pathspec_flag_t {
