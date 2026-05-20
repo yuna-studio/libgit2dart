@@ -54,7 +54,10 @@ build_abi() {
         -DUSE_HTTPS=OFF \
         -DUSE_SSH=OFF \
         -DUSE_ICONV=OFF \
-        -DCMAKE_BUILD_TYPE=Release
+        -DCMAKE_BUILD_TYPE=Release \
+        -DCMAKE_C_STANDARD=99 \
+        -DCMAKE_C_EXTENSIONS=ON \
+        -DCMAKE_C_FLAGS_INIT="-std=gnu99"
 
     cmake --build "${build_dir}" --parallel
 
