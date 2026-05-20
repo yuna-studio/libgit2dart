@@ -1,0 +1,2 @@
+# Drop libgit2-1.5.0.so for x86_64 here (Android emulator on Intel hosts).
+# Build pipeline same as arm64-v8a with -DANDROID_ABI=x86_64.

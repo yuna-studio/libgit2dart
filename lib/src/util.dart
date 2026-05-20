@@ -19,7 +19,7 @@ String getLibName() {
     ext = 'dll';
   } else if (Platform.isMacOS) {
     ext = 'dylib';
-  } else if (!Platform.isLinux) {
+  } else if (!Platform.isLinux && !Platform.isAndroid) {
     throw Exception('Unsupported platform.');
   }
 
@@ -47,6 +47,14 @@ bool _doesFileExist(String path) {
 
 /// Returns path to dynamic library if found.
 String? _resolveLibPath(String name) {
+  // On Android the native library is unpacked from the APK / AAB into the
+  // app's private lib dir by the package manager. `DynamicLibrary.open`
+  // resolves the bare filename through the system linker, so we skip all
+  // host-style filesystem probing — `Directory.current` is not a
+  // meaningful concept here and `Process.runSync('dart', ...)` (called
+  // from [checkCache]) is unavailable.
+  if (Platform.isAndroid) return null;
+
   // If lib is in Present Working Directory's '.dart_tool/libgit2/[platform]' folder.
   var libPath = path.join(
     Directory.current.path,

@@ -32,6 +32,9 @@ flutter:
         pluginClass: Libgit2dartPlugin
       windows:
         pluginClass: Libgit2dartPlugin
+      android:
+        package: studio.yuna.libgit2dart
+        pluginClass: Libgit2dartPlugin
 
 ffigen:
   output: "lib/src/bindings/libgit2_bindings.dart"

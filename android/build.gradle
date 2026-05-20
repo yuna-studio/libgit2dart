@@ -1,0 +1,60 @@
+group 'studio.yuna.libgit2dart'
+version '1.2.2'
+
+buildscript {
+    ext.kotlin_version = '1.9.22'
+    repositories {
+        google()
+        mavenCentral()
+    }
+    dependencies {
+        classpath 'com.android.tools.build:gradle:8.1.4'
+        classpath "org.jetbrains.kotlin:kotlin-gradle-plugin:$kotlin_version"
+    }
+}
+
+allprojects {
+    repositories {
+        google()
+        mavenCentral()
+    }
+}
+
+apply plugin: 'com.android.library'
+apply plugin: 'kotlin-android'
+
+android {
+    namespace 'studio.yuna.libgit2dart'
+    compileSdk 34
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    kotlinOptions {
+        jvmTarget = '17'
+    }
+
+    sourceSets {
+        main.java.srcDirs += 'src/main/kotlin'
+        // Prebuilt libgit2 .so per ABI live here. The build pipeline (NDK
+        // cross-compile) drops `libgit2-1.5.0.so` into each ABI directory.
+        // See android/README.md for the build commands.
+        main.jniLibs.srcDirs += 'src/main/jniLibs'
+    }
+
+    defaultConfig {
+        // Matches the host app minimum supported by Flutter 3.41.
+        minSdk 24
+    }
+
+    // The shared library has no symbols Flutter resolves at link time; we
+    // rely on DynamicLibrary.open(...) from Dart, so suppress the lint that
+    // expects all .so files to define matching SONAMEs.
+    packagingOptions {
+        jniLibs {
+            useLegacyPackaging = true
+        }
+    }
+}
