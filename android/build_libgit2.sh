@@ -35,6 +35,10 @@ if [[ ! -d "${LIBGIT2_SRC}" ]]; then
         https://github.com/libgit2/libgit2.git "${LIBGIT2_SRC}"
 fi
 
+echo "==> Forcing libgit2 C targets to C99 for modern Android NDK headers"
+find "${LIBGIT2_SRC}" -name CMakeLists.txt -print0 \
+    | xargs -0 perl -0pi -e 's/C_STANDARD 90/C_STANDARD 99/g'
+
 build_abi() {
     local abi="$1"
     local build_dir="${LIBGIT2_SRC}/build-android-${abi}"
